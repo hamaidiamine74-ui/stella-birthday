@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stella - Happy Birthday Sarah!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Times+New+Roman&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* RESET */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* SPACE BACKGROUND */
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            color: gold;
+            min-height: 100vh;
+            background: radial-gradient(ellipse at bottom, #0a192f 0%, #000814 100%);
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* ANIMATED STARS */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        
+        /* FLOATING PLANETS */
+        .planet {
+            position: fixed;
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.8;
+            animation: float 25s infinite linear;
+        }
+        
+        .planet1 {
+            width: 120px;
+            height: 120px;
+            top: 20%;
+            right: 10%;
+            background: radial-gradient(circle at 30% 30%, #ff6b6b, #c44569);
+        }
+        
+        .planet2 {
+            width: 90px;
+            height: 90px;
+            top: 65%;
+            left: 8%;
+            background: radial-gradient(circle at 40% 40%, #4ecdc4, #1a535c);
+            animation-duration: 30s;
+        }
+        
+        .planet3 {
+            width: 150px;
+            height: 150px;
+            bottom: 15%;
+            right: 25%;
+            background: radial-gradient(circle at 20% 20%, #ffe66d, #ff9e00);
+            animation-duration: 35s;
+        }
+        
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0); }
+            25% { transform: translate(40px, -30px) rotate(90deg); }
+            50% { transform: translate(0, -50px) rotate(180deg); }
+            75% { transform: translate(-40px, -30px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+        
+        /* TITLE */
+        .title {
+            font-size: 4rem;
+            margin: 40px 0 20px 0;
+            text-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+            animation: glow 3s infinite alternate;
+            padding: 10px;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255, 215, 0, 0.7); }
+            to { text-shadow: 0 0 35px rgba(255, 215, 0, 0.9), 0 0 50px rgba(255, 215, 0, 0.6); }
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 50px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+        
+        /* GIFT CARD - USING WORKING STRUCTURE */
+        .gift-section {
+            margin: 40px auto;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+        
+        .open-label {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* GIFT BOX - WORKING VERSION */
+        .gift-box {
+            width: 420px;
+            height: 550px;
+            margin: 0 auto 40px;
+            position: relative;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+        
+        .front, .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            padding: 40px;
+            transition: transform 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            backface-visibility: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        .front {
+            background: linear-gradient(135deg, #1a237e, #283593, #1a237e);
+            border: 3px solid rgba(255, 215, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: rotateY(0);
+        }
+        
+        /* BACK SIDE - CRITICAL: GUARANTEED VISIBLE TEXT */
+        .back {
+            background: linear-gradient(135deg, #311b92, #4527a0, #311b92);
+            border: 3px solid rgba(255, 215, 0, 0.6);
+            transform: rotateY(180deg);
+            text-align: left;
+            overflow-y: auto;
+            
+            /* FORCE VISIBLE FIRST LINE */
+            padding-top: 70px !important; /* Extra space at top */
+            padding-left: 40px !important;
+            padding-right: 40px !important;
+            padding-bottom: 40px !important;
+        }
+        
+        .gift-box.open .front {
+            transform: rotateY(180deg);
+        }
+        
+        .gift-box.open .back {
+            transform: rotateY(0);
+        }
+        
+        /* CARD FRONT DESIGN */
+        .gift-icon {
+            font-size: 5rem;
+            margin-bottom: 25px;
+            color: #ffd700;
+            animation: spin 20s infinite linear;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .card-title {
+            font-size: 2.8rem;
+            margin: 20px 0 10px 0;
+            background: linear-gradient(45deg, #ffd700, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* MESSAGE AREA - GUARANTEED VISIBLE */
+        .message {
+            font-size: 1.35rem;
+            line-height: 1.8;
+        }
+        
+        /* CRITICAL: First paragraph visible */
+        .message p:first-child {
+            padding-top: 40px !important; /* Forces space */
+            margin-top: 20px !important;
+            position: relative;
+            border-top: 3px solid transparent; /* Forces render */
+        }
+        
+        .message p {
+            margin-bottom: 22px;
+            opacity: 0.95;
+        }
+        
+        .highlight {
+            font-size: 1.7rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 35px 0;
+            color: #ffd700;
+            animation: pulse 2s infinite;
+            padding: 20px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid gold;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.9; }
+            50% { opacity: 1; }
+        }
+        
+        .message-footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .heart-icon {
+            font-size: 2.8rem;
+            color: #ff4081;
+            margin-bottom: 15px;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        /* OPEN BUTTON */
+        .open-btn {
+            background: linear-gradient(45deg, rgba(255, 215, 0, 0.25), rgba(255, 215, 0, 0.15));
+            border: 2px solid rgba(255, 215, 0, 0.7);
+            color: gold;
+            padding: 16px 45px;
+            font-size: 1.4rem;
+            font-family: 'Times New Roman', serif;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 25px;
+            font-weight: bold;
+        }
+        
+        .open-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(255, 215, 0, 0.3);
+            border-color: gold;
+        }
+        
+        /* FOOTER */
+        .footer {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        
+        /* SCROLLBAR */
+        .back::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .back::-webkit-scrollbar-track {
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 4px;
+        }
+        
+        .back::-webkit-scrollbar-thumb {
+            background: rgba(255, 215, 0, 0.5);
+            border-radius: 4px;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .gift-box {
+                width: 90%;
+                height: 500px;
+            }
+            .title { font-size: 3rem; }
+            .message { font-size: 1.2rem; }
+            .message p:first-child { padding-top: 50px !important; }
+        }
+        
+        @media (max-width: 480px) {
+            .gift-box { height: 450px; padding: 20px; }
+            .title { font-size: 2.5rem; }
+            .message { font-size: 1.1rem; line-height: 1.6; }
+            .message p:first-child { padding-top: 60px !important; }
+            .back { padding: 60px 25px 25px 25px !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ANIMATED STARS -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- FLOATING PLANETS -->
+    <div class="planet planet1"></div>
+    <div class="planet planet2"></div>
+    <div class="planet planet3"></div>
+    
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <h1 class="title">Happy Birthday Sarah!</h1>
+        <p class="subtitle">A cosmic celebration among the stars</p>
+        
+        <div class="gift-section">
+            <div class="open-label">
+                <i class="fas fa-hand-point-down"></i>
+                <span>open your gift</span>
+                <i class="fas fa-hand-point-down"></i>
+            </div>
+            
+            <!-- GIFT CARD - WORKING VERSION -->
+            <div class="gift-box" id="giftBox">
+                <!-- FRONT -->
+                <div class="front">
+                    <div class="gift-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h2 class="card-title">For Sarah</h2>
+                    <p>Your special birthday message awaits</p>
+                    <p style="margin-top: 20px; font-size: 1.1rem;">
+                        <i class="fas fa-mouse-pointer"></i> Click card or button
+                    </p>
+                </div>
+                
+                <!-- BACK - WITH GUARANTEED VISIBLE TEXT -->
+                <div class="back">
+                    <div class="message">
+                        <!-- FIRST PARAGRAPH HAS FORCED SPACING -->
+                        <p>Happy Birthday to the girl that I've been waiting my entire life to meet,</p>
+                        <p>happy birthday to the woman that stands out among billions,</p>
+                        <p>happy birthday to the most perfect person anyone could dream of having,</p>
+                        <p>happy birthday to the creative, smart, talented, gorgeous looking and the absolute best woman I known in my entire life.</p>
+                        <div class="highlight">HAPPY BIRTHDAY TO YOU SARAH!</div>
+                    </div>
+                    
+                    <div class="message-footer">
+                        <div class="heart-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <p>With all the love in the universe</p>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="open-btn" id="openBtn">
+                <span>Click to Open Gift</span>
+                <i class="fas fa-arrow-down"></i>
+            </button>
+        </div>
+        
+        <footer class="footer">
+            <p>Made with <i class="fas fa-heart" style="color: #ff4081;"></i> for Sarah's special day • Stella</p>
+            <p>Keep this cosmic birthday memory forever!</p>
+        </footer>
+    </div>
+
+    <script>
+        // CREATE STARS
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 1;
+            star.style.width = star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+        
+        // GIFT CARD FUNCTIONALITY
+        const giftBox = document.getElementById('giftBox');
+        const openBtn = document.getElementById('openBtn');
+        let isOpened = false;
+        
+        function toggleGift() {
+            isOpened = !isOpened;
+            
+            if (isOpened) {
+                // OPEN
+                giftBox.classList.add('open');
+                openBtn.innerHTML = '<span>Click to Close</span><i class="fas fa-arrow-up"></i>';
+                
+                // Celebration stars
+                createCelebrationStars();
+                
+                // Force first paragraph visibility (emergency fix)
+                const firstPara = document.querySelector('.message p:first-child');
+                firstPara.style.cssText = `
+                    padding-top: 50px !important;
+                    margin-top: 25px !important;
+                    border-top: 4px solid transparent !important;
+                `;
+                
+                // Animate paragraphs
+                const paragraphs = document.querySelectorAll('.message p, .highlight');
+                paragraphs.forEach((p, index) => {
+                    p.style.opacity = '0';
+                    p.style.transform = 'translateY(25px)';
+                    
+                    setTimeout(() => {
+                        p.style.transition = 'all 0.8s ease';
+                        p.style.opacity = '1';
+                        p.style.transform = 'translateY(0)';
+                    }, index * 300);
+                });
+            } else {
+                // CLOSE
+                giftBox.classList.remove('open');
+                openBtn.innerHTML = '<span>Click to Open Gift</span><i class="fas fa-arrow-down"></i>';
+            }
+        }
+        
+        function createCelebrationStars() {
+            for (let i = 0; i < 20; i++) {
+                const star = document.createElement('div');
+                star.style.cssText = `
+                    position: fixed;
+                    width: ${Math.random() * 15 + 5}px;
+                    height: ${Math.random() * 15 + 5}px;
+                    background: radial-gradient(circle, gold, #ffed4e, transparent);
+                    border-radius: 50%;
+                    top: ${Math.random() * 100}%;
+                    left: ${Math.random() * 100}%;
+                    z-index: 1000;
+                    opacity: 0;
+                    animation: celebrateStar 1.2s ease-out forwards;
+                `;
+                document.body.appendChild(star);
+                
+                setTimeout(() => {
+                    if (star.parentNode) star.parentNode.removeChild(star);
+                }, 1200);
+            }
+            
+            // Add animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes celebrateStar {
+                    0% { opacity: 0; transform: scale(0); }
+                    50% { opacity: 1; transform: scale(1.5); }
+                    100% { opacity: 0; transform: scale(0); }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // EVENT LISTENERS
+        giftBox.onclick = toggleGift;
+        openBtn.onclick = toggleGift;
+        
+        // Keyboard support
+        document.onkeydown = function(e) {
+            if (e.code === 'Space' || e.code === 'Enter') {
+                e.preventDefault();
+                toggleGift();
+            }
+        };
+        
+        console.log('🎉 Stella website loaded - first line guaranteed visible!');
+    </script>
+</body>
+</html>
